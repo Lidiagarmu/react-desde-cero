@@ -17,12 +17,19 @@ const users = [
     {
     id:3,
     name: 'Silvia Martínez',
-    description: 'Administradora de sistemas',
+    description: 'Admin sistemas',
     image: userImg
    },
 ]
 
 export const Section = () => {
+
+        //las funciones se meten dentro del componente antes del return
+        //funcion para manejar el click del boton
+        const handleClick = (name) => {
+            console.log(`Contactando a ${name}`); 
+        }
+
   return (
    <section>
     {
@@ -33,6 +40,7 @@ export const Section = () => {
                     <img className='image' src={user.image} alt="user" />
                     <h2 className='name'>{user.name}</h2>
                     <p className='description'>{user.description}</p>
+                    <button id={user.id} onClick={() => handleClick(user.name)}>Contactar</button>
             </div>
             )
        })
